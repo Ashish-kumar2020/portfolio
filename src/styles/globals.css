@@ -1,0 +1,172 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-poppins: "Poppins", sans-serif;
+
+  --color-primary: #443123;
+  --color-secondary: #715A4A;
+  --color-tertiary: #25373A;
+
+  --color-background: #FFFFFF;
+  --color-surface: #F8F5F1;
+  --color-surface-low: #F3EFEA;
+  --color-surface-high: #ECE7E1;
+
+  --color-text-primary: #1E1B1A;
+  --color-text-secondary: #524943;
+
+  --color-border: #D5CCC4;
+}
+
+:root {
+  font-family: var(--font-poppins);
+  color: var(--color-text-primary);
+  background: var(--color-background);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button, input, textarea {
+  font: inherit;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: #EDE0D6;
+  color: #443123;
+}
+
+
+
+/* ========================================
+   HERO BACKGROUND ANIMATIONS
+======================================== */
+
+.hero-section {
+  isolation: isolate;
+}
+
+.hero-orb {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(75px);
+  opacity: 0.45;
+  will-change: transform;
+}
+
+.hero-orb-one {
+  width: 420px;
+  height: 420px;
+  top: -150px;
+  left: -100px;
+  background: #eee2d8;
+  animation: float-one 16s ease-in-out infinite alternate;
+}
+
+.hero-orb-two {
+  width: 500px;
+  height: 500px;
+  right: -180px;
+  top: 10%;
+  background: #f1e9e2;
+  animation: float-two 20s ease-in-out infinite alternate;
+}
+
+.hero-orb-three {
+  width: 350px;
+  height: 350px;
+  bottom: -180px;
+  left: 35%;
+  background: #eae1d8;
+  opacity: 0.3;
+  animation: float-three 18s ease-in-out infinite alternate;
+}
+
+/* Very subtle editorial texture */
+.hero-grid {
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.12;
+
+  background-image: radial-gradient(
+    #b9a99b 0.7px,
+    transparent 0.7px
+  );
+
+  background-size: 32px 32px;
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 20%,
+    black 80%,
+    transparent
+  );
+}
+
+/* Slow ambient movement */
+@keyframes float-one {
+  from {
+    transform: translate(0, 0);
+  }
+
+  to {
+    transform: translate(100px, 70px);
+  }
+}
+
+@keyframes float-two {
+  from {
+    transform: translate(0, 0);
+  }
+
+  to {
+    transform: translate(-100px, 80px);
+  }
+}
+
+@keyframes float-three {
+  from {
+    transform: translate(0, 0);
+  }
+
+  to {
+    transform: translate(80px, -60px);
+  }
+}
+
+/* Respect accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+  .hero-orb {
+    animation: none !important;
+  }
+}
