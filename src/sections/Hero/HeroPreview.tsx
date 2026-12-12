@@ -1,32 +1,17 @@
 
 import {
-  Home,
-  FileText,
-  BookOpen,
   Code2,
-  BrainCircuit,
-  ChartNoAxesColumnIncreasing,
   Settings,
   Search,
   Bell,
   Play,
 } from "lucide-react";
 
-const sidebarItems = [
-  { label: "Dashboard", icon: Home, active: true },
-  { label: "Notes", icon: FileText },
-  { label: "Topics", icon: BookOpen },
-  { label: "Playground", icon: Code2 },
-  { label: "Interview Mode", icon: BrainCircuit },
-  { label: "Progress", icon: ChartNoAxesColumnIncreasing },
-];
+import { sidebarItems } from "../../data/data";
+import {stats} from "../../data/data"
 
-const stats = [
-  { label: "Learning Progress", value: "72%" },
-  { label: "Topics", value: "24" },
-  { label: "Notes", value: "118" },
-  { label: "Revisions", value: "36" },
-];
+
+
 
 const chartBars = [30, 42, 38, 52, 48, 65, 72, 80, 94];
 
@@ -34,7 +19,7 @@ export default function HeroPreview() {
   return (
     <div className="relative mx-auto w-full max-w-195">
 
-      {/* Featured project label */}
+
       <div className="absolute -right-1 top-0 z-20 flex items-center gap-2 rounded-full border border-[#E8E0DA] bg-white px-3 py-2.5 shadow-sm sm:-right-2 sm:px-5 sm:py-3">
         <span className="h-2 w-2 shrink-0 rounded-full bg-[#71977A]" />
 
@@ -43,15 +28,15 @@ export default function HeroPreview() {
         </span>
       </div>
 
-      {/* Laptop */}
+
       <div className="relative pt-9 sm:pt-12">
 
-        {/* Laptop screen frame */}
+
         <div className="rounded-t-[18px] border-[6px] border-b-0 border-[#352C27] bg-[#352C27] p-1.25 shadow-[0_25px_50px_-25px_rgba(68,49,35,0.3)] sm:rounded-t-3xl sm:border-[9px] sm:border-b-0 sm:p-1.75">
 
           <div className="overflow-hidden rounded-t-[10px] bg-[#FCFAF8]">
 
-            {/* Browser header */}
+      
             <div className="flex h-9 items-center gap-2 border-b border-[#E9E3DE] px-3 sm:h-12 sm:px-5">
 
               <div className="flex items-center gap-1.5">
@@ -65,13 +50,12 @@ export default function HeroPreview() {
               </span>
             </div>
 
-            {/* Dashboard layout */}
+        
             <div className="grid min-h-72.5 grid-cols-[64px_minmax(0,1fr)] sm:min-h-85 sm:grid-cols-[120px_minmax(0,1fr)] lg:min-h-97.5 lg:grid-cols-[145px_minmax(0,1fr)]">
 
-              {/* Sidebar */}
               <aside className="flex flex-col bg-surface p-2 sm:p-3 lg:p-4">
 
-                {/* Brand */}
+           
                 <div className="mb-5 flex items-center justify-center gap-2 sm:mb-8 sm:justify-start">
                   <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-bold text-white">
                     D
@@ -82,7 +66,7 @@ export default function HeroPreview() {
                   </span>
                 </div>
 
-                {/* Navigation */}
+              
                 <nav className="space-y-2">
                   {sidebarItems.map(({ label, icon: Icon, active }) => (
                     <div
@@ -103,7 +87,7 @@ export default function HeroPreview() {
                   ))}
                 </nav>
 
-                {/* Settings */}
+            
                 <div className="mt-auto flex justify-center border-t border-[#E5DDD6] pt-4 sm:justify-start">
                   <Settings size={16} className="text-muted" />
 
@@ -113,10 +97,10 @@ export default function HeroPreview() {
                 </div>
               </aside>
 
-              {/* Main dashboard */}
+         
               <div className="min-w-0 bg-[#FCFAF8] p-3 sm:p-4 lg:p-6">
 
-                {/* Top navigation */}
+          
                 <div className="flex items-center gap-2">
                   <div className="flex min-w-0 flex-1 items-center gap-2 rounded-full border border-[#E9E3DE] bg-white px-2.5 py-2 sm:px-3">
                     <Search size={12} className="shrink-0 text-muted" />
@@ -133,7 +117,7 @@ export default function HeroPreview() {
                   </div>
                 </div>
 
-                {/* Welcome */}
+              
                 <div className="mt-5 sm:mt-7">
                   <h3 className="text-xs font-semibold text-text sm:text-base">
                     Welcome back, Ashish 👋
@@ -144,7 +128,7 @@ export default function HeroPreview() {
                   </p>
                 </div>
 
-                {/* Statistics */}
+              
                 <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-6 sm:grid-cols-4 sm:gap-2.5">
                   {stats.map((stat) => (
                     <div
@@ -162,7 +146,6 @@ export default function HeroPreview() {
                   ))}
                 </div>
 
-                {/* Continue learning */}
                 <div className="mt-5 sm:mt-7">
                   <div className="flex items-center justify-between">
                     <h4 className="text-[10px] font-semibold text-primary sm:text-sm">
@@ -193,7 +176,7 @@ export default function HeroPreview() {
                   </div>
                 </div>
 
-                {/* Progress chart */}
+                
                 <div className="mt-5 sm:mt-7">
                   <h4 className="text-[10px] font-semibold text-primary sm:text-sm">
                     Your Progress
@@ -219,7 +202,6 @@ export default function HeroPreview() {
           </div>
         </div>
 
-        {/* Laptop base */}
         <div className="relative mx-[-5%] h-3 rounded-b-[50%] bg-[#C9B9AC] shadow-[0_8px_12px_-8px_rgba(68,49,35,0.4)] sm:h-4">
           <div className="mx-auto h-1 w-[20%] rounded-b-lg bg-[#A99789]" />
         </div>
